@@ -11,7 +11,8 @@ public class Enemy : Characters
         float damage = Random.Range(minDamage, maxDamage); 
         toHit.TakeDamage(damage);
     }
-
+    
+    
     void Start()
     {
         

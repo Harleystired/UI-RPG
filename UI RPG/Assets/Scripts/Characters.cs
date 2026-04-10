@@ -16,8 +16,9 @@ public abstract class Characters : MonoBehaviour
     public void TakeDamage(float damage)
     {
         health = health - damage;
-        Debug.Log(charName + " takes " + damage + "damage! Health: " + health);
         
+        health = Mathf.Max(health, 0);
+        Debug.Log(charName + " takes " + damage + "damage! Health: " + health);
     }
 
     public void TakeDamage(Weapen throwWeapen)
@@ -25,6 +26,12 @@ public abstract class Characters : MonoBehaviour
         float damage = throwWeapen.GetDamage();
         TakeDamage(damage);
     }
+
+    public void Die()
+    {
+        Debug.Log(charName + " died!");
+    }
+        
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
