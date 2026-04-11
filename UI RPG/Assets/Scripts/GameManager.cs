@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class GameManager : MonoBehaviour
 {
@@ -7,20 +9,30 @@ public class GameManager : MonoBehaviour
     [SerializeField] private Enemy enemy;
 
     [SerializeField] private TMP_Text playerName, playerHealth, enemyName, enemyHealth;
+
+    [SerializeField] private GameObject gameOverPanel;
+    
+    [SerializeField] private TMP_Text weapenText;
+    
+    [SerializeField] private Image enemyImage;
+
+    [SerializeField] private Enemy[] enemyTypes;
     
     private bool isGameOver = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-       
+       UpdateUI();
     }
 
-    private void UpdateUI()
+    public void UpdateUI()
     {
         playerName.text = player.CharName;
         enemyName.text = enemy.CharName;
         playerHealth.text ="Health: "+ player.health.ToString("F1");
         enemyHealth.text ="Health: "+ enemy.health.ToString("F1");
+        weapenText.text = "Weapon: " + player.GetWeapenName();
+        enemyImage.sprite = enemy.GetSprite();
     }
 
     public void PlayerAttack()
@@ -35,6 +47,14 @@ public class GameManager : MonoBehaviour
         }
         
         enemy.Attack(player);
+        
+        PoisonZombie poisonZombie = enemy as PoisonZombie;
+        if (poisonZombie != null)
+        {
+            Debug.Log("Player is poisoned!");
+            poisonZombie.ApplyPoison(player);
+        }
+
         
         UpdateUI();
         CheckGameOver();
@@ -51,6 +71,10 @@ public class GameManager : MonoBehaviour
     public void EnemyKilled()
     {
         Debug.Log("New enemy");
+        
+        int index = Random.Range(0, enemyTypes.Length);
+
+        enemy = enemyTypes[index];
         enemy.health = Random.Range(10f, 30f);
 
         UpdateUI();
@@ -60,7 +84,16 @@ public class GameManager : MonoBehaviour
     {
         isGameOver = true;
         Debug.Log("Game Over");
+        
+        gameOverPanel.SetActive(true);
         Time.timeScale = 0f;
+    }
+
+    public void Restart()
+    {
+        Time.timeScale = 1f;
+        
+        SceneManager.LoadScene(0);
     }
 
     // Update is called once per frame

@@ -4,8 +4,15 @@ using UnityEngine.TextCore.Text;
 public class Enemy : Characters
 {
     
-    [SerializeField] private float minDamage, maxDamage;
+    [SerializeField] protected float minDamage, maxDamage;
+
+    [SerializeField] private Sprite enemySprite;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+
+    public Sprite GetSprite()
+    {
+        return enemySprite;
+    }
     public override void Attack(Characters toHit)
     { 
         float damage = Random.Range(minDamage, maxDamage); 
