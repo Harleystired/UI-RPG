@@ -3,12 +3,17 @@ using UnityEngine;
 public abstract class Characters : MonoBehaviour
 {
     public float health;
+    public float maxHealth;
     [SerializeField]
     private string charName;
 
     public string CharName
     {
         get { return charName; }
+    }
+    public void ResetHealth()
+    {
+        health = maxHealth;
     }
 
     public abstract void Attack(Characters toHit);

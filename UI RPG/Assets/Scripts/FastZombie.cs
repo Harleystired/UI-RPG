@@ -18,6 +18,7 @@ public class FastZombie : Enemy
     {
         
     }
+    
 
     // Update is called once per frame
     void Update()

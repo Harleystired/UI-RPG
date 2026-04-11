@@ -18,6 +18,13 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Enemy[] enemyTypes;
     
+    [SerializeField] private TMP_Text levelText;
+    [SerializeField] private TMP_Text killText;
+    
+    private int level = 1;
+    private int kills = 0;
+    private int killsToLevelUp = 3;
+    
     private bool isGameOver = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -33,6 +40,8 @@ public class GameManager : MonoBehaviour
         enemyHealth.text ="Health: "+ enemy.health.ToString("F1");
         weapenText.text = "Weapon: " + player.GetWeapenName();
         enemyImage.sprite = enemy.GetSprite();
+        levelText.text = "Level: " + level;
+        killText.text = "Kills: " + kills + " / " + killsToLevelUp;
     }
 
     public void PlayerAttack()
@@ -71,13 +80,32 @@ public class GameManager : MonoBehaviour
     public void EnemyKilled()
     {
         Debug.Log("New enemy");
-        
+
+        kills++;
+
+        if (kills >= killsToLevelUp)
+        {
+            LevelUp();
+        }
+
         int index = Random.Range(0, enemyTypes.Length);
 
         enemy = enemyTypes[index];
-        enemy.health = Random.Range(10f, 30f);
+
+        enemy.ResetEnemy();
 
         UpdateUI();
+    }
+    
+    private void LevelUp()
+    {
+        level++;
+        kills = 0;
+        killsToLevelUp += 2;
+
+        player.health = player.maxHealth;
+
+        Debug.Log("LEVEL UP! Now level " + level);
     }
 
     public void GameOver()
